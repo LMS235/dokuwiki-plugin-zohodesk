@@ -1,14 +1,30 @@
 zohodesklink Plugin for DokuWiki
 
-simply create links to zoho desk tickets
+Simply create links to Zoho Desk tickets.
 
-convert zd#1234 or zd#1234 direkt to https://<deskurl>/support/<deskname>/ShowHomePage.do#Cases/search/CurDep/1234
+Converts ZD#1234 or zd#1234 (4 to 10 digits) into a link to the ticket:
+
+  <zohodeskurl>/1234
+
+Configuration (configuration manager):
+
+  zohodeskurl                URL of the ticket search, the ticket number is
+                             appended, e.g.
+                             https://desk.example.com/support/example/ShowHomePage.do#Cases/search/CurDep
+                             The default value is only a placeholder and has
+                             to be adjusted.
+  zohodesklink_toolbar_icon  show a button in the editor toolbar
+
+Numbers inside words (e.g. abczd#1234) and numbers with more than 10 digits
+are not linked. Other export formats (e.g. ODT) get the plain ticket number.
+
+Requires DokuWiki 2020-07-29 "Hogfather" or newer.
 
 If you install this plugin manually, make sure it is installed in
 lib/plugins/zohodesklink/ - if the folder is called different it
 will not work!
 
-Please refer to http://www.dokuwiki.org/plugins for additional info
+Please refer to https://www.dokuwiki.org/plugins for additional info
 on how to install plugins in DokuWiki.
 
 ----
@@ -23,4 +39,4 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 GNU General Public License for more details.
 
-See the COPYING file in your DokuWiki folder for details
+See the LICENSE file for details
