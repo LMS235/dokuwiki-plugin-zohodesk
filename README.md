@@ -4,7 +4,10 @@ DokuWiki plugin that turns `ZD#1234` into a link to the Zoho Desk ticket.
 
 ![Rendered link to a Zoho Desk ticket](images/zd-plugin.png)
 
-Requires DokuWiki 2020-07-29 "Hogfather" or newer.
+Requires DokuWiki 2022-07-31 "Igor" or newer.
+
+> **Announcement:** releases from 2027 on will require DokuWiki 2026-07-14 "Mort" or newer.
+> Please update DokuWiki in time; the current release keeps working on older versions.
 
 ## Syntax
 
@@ -51,6 +54,7 @@ to install plugins in DokuWiki.
 
 ### 2026-12-09
 
+- Minimum DokuWiki version 2022-07-31 "Igor"; announcement: "Mort" from 2027 on
 - The configured URL is escaped in the link, `rel="noopener noreferrer"` for the new window
 - `ZD#12345678901` is no longer linked partly (as `ZD#1234567890` followed by "1")
 - All export formats besides XHTML get the plain ticket number
