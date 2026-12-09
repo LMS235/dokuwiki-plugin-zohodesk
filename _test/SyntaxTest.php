@@ -18,7 +18,7 @@ class SyntaxTest extends DokuWikiTest
     {
         global $conf;
         parent::setUp();
-        $conf['plugin']['zohodesklink']['zohodeskurl'] = 'https://desk.example.com/support/x/ShowHomePage.do#Cases/search/CurDep/';
+        $conf['plugin']['zohodesklink']['zohodeskurl'] = 'https://desk.example.com/support/x/ShowHomePage.do#Cases/search/CurDep';
     }
 
     /**
@@ -46,9 +46,21 @@ class SyntaxTest extends DokuWikiTest
 
     public function testNoLink(): void
     {
-        $html = $this->render('zd#123 ZD#12345678901 abczd#1234 Zd#1234');
+        $html = $this->render('zd#123 ZD#12345678901 Zd#1234');
         $this->assertStringNotContainsString('<a ', $html);
         $this->assertStringContainsString('ZD#12345678901', $html);
+    }
+
+    /**
+     * Compatibility: links inside formatting and directly after other characters, like in former versions
+     */
+    public function testLinkInFormattingAndWords(): void
+    {
+        $html = $this->render('__ZD#1111__ **ZD#2222** abczd#3333');
+
+        foreach (['1111', '2222', '3333'] as $ticket) {
+            $this->assertStringContainsString('/CurDep/' . $ticket . '"', $html);
+        }
     }
 
     public function testUrlIsEscaped(): void

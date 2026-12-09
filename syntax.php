@@ -32,14 +32,14 @@ class syntax_plugin_zohodesklink extends SyntaxPlugin
     }
 
     /**
-     * Matches ZD# or zd# followed by 4 - 10 digits, not inside a word (longer numbers are not linked)
+     * Matches ZD# or zd# followed by 4 - 10 digits (longer numbers are not linked)
      *
      * @inheritdoc
      */
     public function connectTo($mode)
     {
         $this->Lexer->addSpecialPattern(
-            '(?<![A-Za-z0-9_])(?:ZD|zd)#[0-9]{4,10}(?![0-9])',
+            '(?:ZD|zd)#[0-9]{4,10}(?![0-9])',
             $mode,
             'plugin_zohodesklink'
         );
@@ -62,7 +62,8 @@ class syntax_plugin_zohodesklink extends SyntaxPlugin
         if ($ticket === '') return false;
 
         if ($format === 'xhtml') {
-            $url = rtrim((string)$this->getConf('zohodeskurl'), '/') . '/' . $ticket;
+            // composed exactly like in former versions
+            $url = $this->getConf('zohodeskurl') . '/' . $ticket;
 
             $renderer->doc .= '<a href="' . hsc($url) . '" target="_blank" rel="noopener noreferrer">'
                 . '<img src="' . DOKU_BASE . 'lib/plugins/zohodesklink/images/zd.gif"'
