@@ -1,4 +1,5 @@
 <?php
+
 /**
  * DokuWiki Plugin zohodesklink (Action Component)
  *
@@ -6,27 +7,41 @@
  * @author  Florian Lamml <info@florian-lamml.de>
  */
 
-if (!defined('DOKU_INC')) die();
-class action_plugin_zohodesklink extends DokuWiki_Action_Plugin {
+use dokuwiki\Extension\ActionPlugin;
+use dokuwiki\Extension\Event;
+use dokuwiki\Extension\EventHandler;
+
+class action_plugin_zohodesklink extends ActionPlugin
+{
     /**
-     * Register the eventhandlers
+     * Register the event handlers
+     *
+     * @inheritdoc
      */
-    function register(Doku_Event_Handler $controller) {
-        if($this->getConf('zohodesklink_toolbar_icon')) $controller->register_hook('TOOLBAR_DEFINE', 'AFTER', $this, 'insert_button', array ());
+    public function register(EventHandler $controller)
+    {
+        if ($this->getConf('zohodesklink_toolbar_icon')) {
+            $controller->register_hook('TOOLBAR_DEFINE', 'AFTER', $this, 'insertButton');
+        }
     }
-	
-	/**
-	* Insert Toolbar
-    */
-    function insert_button(Doku_Event $event, $param) {
-        $event->data[] = array (
-            'type'    => 'format',
-            'title'   => $this->getLang('toolbar_icon'),
-            'icon'    => '../../plugins/zohodesklink/images/zd.gif',
-			'sample'  => '123456',
-			'open'    => 'zd#',
-			'close'   => '',
-            'block'   => false
-        );
+
+    /**
+     * Add the Zoho Desk button to the editor toolbar
+     *
+     * @param Event $event TOOLBAR_DEFINE event
+     * @param mixed $param not used
+     * @return void
+     */
+    public function insertButton(Event $event, $param)
+    {
+        $event->data[] = [
+            'type'   => 'format',
+            'title'  => $this->getLang('toolbar_icon'),
+            'icon'   => '../../plugins/zohodesklink/images/zd.gif',
+            'sample' => '123456',
+            'open'   => 'zd#',
+            'close'  => '',
+            'block'  => false,
+        ];
     }
 }
