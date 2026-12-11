@@ -52,7 +52,7 @@ to install plugins in DokuWiki.
 
 ## Changes
 
-### 2026-12-09
+### 2026-12-11
 
 - Minimum DokuWiki version 2022-07-31 "Igor"; announcement: "Mort" from 2027 on
 - The configured URL is escaped in the link, `rel="noopener noreferrer"` for the new window
